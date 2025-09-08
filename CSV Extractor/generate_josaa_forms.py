@@ -71,15 +71,55 @@ form3['Difference'] = form3['Total_2025'] - form3['Total_2024']
 form3.columns = ['Program Name', '2024-25 Seat Capacity', '2024-25 Female Supernumerary', '2024-25 Total',
                  '2025-26 Seat Capacity', '2025-26 Female Supernumerary', '2025-26 Total', 'Difference']
 
+# Filter Form 1 for IIITs
+form1_iiits = form1[form1['Institute Name'].str.contains('Indian Institute of Information Technology', na=False, case=False)]
+
+# Filter Form 1 for NITs
+form1_nits = form1[form1['Institute Name'].str.contains('National Institute of Technology|Indian Institute of Engineering Science', na=False, case=False)]
+
+# Filter Form 1 for IITs
+form1_iits = form1[form1['Institute Name'].str.contains('Indian Institute of Technology', na=False, case=False)]
+
+# Filter Form 1 for GFTIs (remaining institutes)
+form1_gftis = form1[~form1['Institute Name'].str.contains('Indian Institute of Technology|Indian Institute of Information Technology|National Institute of Technology|Indian Institute of Engineering Science', na=False, case=False)]
+
+# Filter Form 2 for IIITs
+form2_iiits = form2[form2['Institute Name'].str.contains('Indian Institute of Information Technology', na=False, case=False)]
+
+# Filter Form 2 for NITs
+form2_nits = form2[form2['Institute Name'].str.contains('National Institute of Technology|Indian Institute of Engineering Science', na=False, case=False)]
+
+# Filter Form 2 for IITs
+form2_iits = form2[form2['Institute Name'].str.contains('Indian Institute of Technology', na=False, case=False)]
+
+# Filter Form 2 for GFTIs (remaining institutes)
+form2_gftis = form2[~form2['Institute Name'].str.contains('Indian Institute of Technology|Indian Institute of Information Technology|National Institute of Technology|Indian Institute of Engineering Science', na=False, case=False)]
+
 # Save to CSV files
 form1.to_csv('josaa_form1_college_wise.csv', index=False)
+form1_iiits.to_csv('josaa_form1_IIITs.csv', index=False)
+form1_nits.to_csv('josaa_form1_NITs.csv', index=False)
+form1_iits.to_csv('josaa_form1_IITs.csv', index=False)
+form1_gftis.to_csv('josaa_form1_GFTIs.csv', index=False)
 form2.to_csv('josaa_form2_program_wise_detailed.csv', index=False)
+form2_iiits.to_csv('josaa_form2_IIITs.csv', index=False)
+form2_nits.to_csv('josaa_form2_NITs.csv', index=False)
+form2_iits.to_csv('josaa_form2_IITs.csv', index=False)
+form2_gftis.to_csv('josaa_form2_GFTIs.csv', index=False)
 form3.to_csv('josaa_form3_program_wise_aggregated.csv', index=False)
 
 print("Generated CSV files:")
 print("1. josaa_form1_college_wise.csv - College-wise aggregated data")
-print("2. josaa_form2_program_wise_detailed.csv - Program-wise detailed data")
-print("3. josaa_form3_program_wise_aggregated.csv - Program-wise aggregated data")
+print("2. josaa_form1_IIITs.csv - IIIT-specific college-wise data")
+print("3. josaa_form1_NITs.csv - NIT-specific college-wise data")
+print("4. josaa_form1_IITs.csv - IIT-specific college-wise data")
+print("5. josaa_form1_GFTIs.csv - GFTI-specific college-wise data")
+print("6. josaa_form2_program_wise_detailed.csv - Program-wise detailed data")
+print("7. josaa_form2_IIITs.csv - IIIT-specific program-wise detailed data")
+print("8. josaa_form2_NITs.csv - NIT-specific program-wise detailed data")
+print("9. josaa_form2_IITs.csv - IIT-specific program-wise detailed data")
+print("10. josaa_form2_GFTIs.csv - GFTI-specific program-wise detailed data")
+print("11. josaa_form3_program_wise_aggregated.csv - Program-wise aggregated data")
 
 # Display summary statistics
 print(f"\nSummary Statistics:")
